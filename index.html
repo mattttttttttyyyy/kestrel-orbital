@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel Orbital - Sub-Meter Earth Observation</title>
+  <meta name="description" content="Kestrel Orbital builds and operates sub-meter optical and hyperspectral Earth-observation satellites in sun-synchronous orbit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="stage-loader" aria-live="polite">
+    <div class="loader-mark">KESTREL</div>
+    <div class="loader-bar"><span class="loader-fill"></span></div>
+  </div>
+
+  <header class="site-header" id="site-header" inert>
+    <a class="brand-wordmark" href="#top" id="brand-top" aria-label="Kestrel Orbital, return to top">KESTREL</a>
+    <div class="header-actions">
+      <button type="button" class="btn-ghost" data-open-dialog="specs-dialog">Mission Specs</button>
+      <button type="button" class="btn-primary" data-open-dialog="task-dialog">Task a Satellite</button>
+    </div>
+  </header>
+
+  <main id="stage" aria-label="Kestrel Orbital interactive orbital showcase">
+    <div class="stage-frame" id="stage-frame">
+      <!-- SCENE 1+2 CONTINUOUS SHOT: Deep Space + Earth Horizon + Zooming Satellite -->
+      <section class="scene" id="scene-1" aria-label="Kestrel Orbital view of Earth and approaching satellite">
+        <img class="layer z-scene" id="s1-scene" src="./assets/layers/s1-scene-3840.webp" width="3840" height="2160" alt="Deep velvet space-black starfield" fetchpriority="high">
+        <div class="cover-title-plane" id="cover-title-plane">
+          <h1 class="cover-title">KESTREL</h1>
+        </div>
+        <img class="layer z-mid" id="s1-mid" src="./assets/layers/s1-mid-3840.webp" width="3840" height="2160" alt="Massive sunlit curved horizon of Earth filling the lower-right of the frame" fetchpriority="high">
+        <div class="satellite-glint-group" id="s1-sat-group">
+          <img class="layer z-near" id="s2-mid" src="./assets/layers/s2-mid-3840.webp" width="3840" height="2160" alt="Kestrel constellation satellite catching vacuum sunlight above Earth's horizon" fetchpriority="high">
+          <div class="sun-glint" id="s1-glint" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- TRANSITION 2 -> 3: Horizontal Solar Array Boom -->
+      <img class="layer z-wipe" id="t23-wipe" src="./assets/layers/t23-wipe-3840.webp" width="3840" height="2160" alt="" aria-hidden="true">
+
+      <!-- SCENE 3: Orbital Rendezvous with Kestrel-4 -->
+      <section class="scene" id="scene-3" aria-label="Rendezvous with Kestrel-4 Earth-observation satellite">
+        <img class="layer z-scene" id="s3-scene" src="./assets/layers/s3-scene-3840.webp" width="3840" height="2160" alt="Sunlit coastline and turquoise ocean curving beneath low Earth orbit">
+        <img class="layer z-mid" id="s3-mid" src="./assets/layers/s3-mid-3840.webp" width="3840" height="2160" alt="Kestrel-4 Earth-observation satellite in orbital profile with gold foil bus, mesh dish, and carbon telescope">
+      </section>
+
+      <!-- TRANSITION 3 -> 4: Gold Kapton Structural Bulkhead -->
+      <img class="layer z-wipe" id="t34-wipe" src="./assets/layers/t34-wipe-3840.webp" width="3840" height="2160" alt="" aria-hidden="true">
+
+      <!-- SCENE 4: Close-Up Optical Payload + On-Screen Telemetry Specs -->
+      <section class="scene" id="scene-4" aria-label="Close-up inspection of Kestrel-4 optical telescope payload">
+        <img class="layer z-scene" id="s4-scene" src="./assets/layers/s4-scene-3840.webp" width="3840" height="2160" alt="Deep space above Earth's glowing blue-and-gold horizon">
+        <img class="layer z-mid" id="s4-mid" src="./assets/layers/s4-mid-3840.webp" width="3840" height="2160" alt="Close-up of Kestrel-4 800mm carbon-fiber telescope reflecting Earth alongside optical laser downlink gimbal">
+        <img class="layer z-near" id="s4-near" src="./assets/layers/s4-near-3840.webp" width="3840" height="2160" alt="Close foreground photovoltaic solar wing corner bracket">
+      </section>
+
+      <!-- SCENE 5: Finale (Nadir Earth Observation Imagery) -->
+      <section class="scene" id="scene-5" aria-label="Earth seen through Kestrel-4 optics">
+        <img class="layer z-scene" id="s5-scene" src="./assets/layers/s5-scene-3840.webp" width="3840" height="2160" alt="Nadir 4K satellite photograph of a turquoise braided river delta meeting deep navy ocean">
+        <img class="layer z-mid" id="s5-mid" src="./assets/layers/s5-mid-3840.webp" width="3840" height="2160" alt="High-altitude sunlit cumulus clouds drifting above the coastline">
+        <img class="layer z-near" id="s5-near" src="./assets/layers/s5-near-3840.webp" width="3840" height="2160" alt="Dark carbon-fiber nadir optical camera bay bezel">
+      </section>
+
+      <!-- TRANSITION 4 -> 5: Symmetrical Optical Payload Bay Shutters -->
+      <img class="layer z-wipe" id="t45-shutter-l" src="./assets/layers/t45-shutter-l-3840.webp" width="3840" height="2160" alt="" aria-hidden="true">
+      <img class="layer z-wipe" id="t45-shutter-r" src="./assets/layers/t45-shutter-r-3840.webp" width="3840" height="2160" alt="" aria-hidden="true">
+    </div>
+
+    <!-- Viewport-anchored copy overlay (outside transformed 16:9 stage-frame) -->
+    <div class="copy-overlay">
+      <div class="cover-subcopy" id="cover-subcopy">
+        <p class="cover-tagline">Sub-meter optical satellites imaging Earth from 520 km orbit.</p>
+      </div>
+
+      <div class="copy-block copy-upper-left" id="copy-2">
+        <h2>Every square kilometer, mapped every ninety minutes.</h2>
+        <p>Our sun-synchronous constellation crosses the terminator on a fixed solar clock, delivering calibrated optical imagery with consistent shadow angles across the globe.</p>
+      </div>
+
+      <div class="copy-block copy-upper-left" id="copy-3">
+        <h2>Meet Kestrel-4, built for thirty-centimeter clarity.</h2>
+        <p>Engineered in-house from reaction wheels to optical benches, each spacecraft slews forty-five degrees off-nadir to capture ports, reefs, and power grids on demand.</p>
+      </div>
+
+      <div class="copy-block copy-right-telemetry" id="copy-4">
+        <h2>Eight hundred millimeters of vacuum-calibrated glass.</h2>
+        <p>A silicon-carbide telescope bench pairs panchromatic sharpness with twelve hyperspectral bands, streaming raw frames directly to ground stations by laser.</p>
+        <dl class="telemetry-grid" aria-label="Kestrel-4 key payload specifications">
+          <div class="telemetry-item">
+            <dt>Panchromatic GSD</dt>
+            <dd>30 cm</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt>Spectral Array</dt>
+            <dd>12 bands</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt>Laser Downlink</dt>
+            <dd>100 Gbps</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt>Orbital Altitude</dt>
+            <dd>520 km</dd>
+          </div>
+        </dl>
+        <div class="inline-actions">
+          <button type="button" class="btn-ghost" data-open-dialog="specs-dialog">Inspect full payload</button>
+        </div>
+      </div>
+
+      <div class="copy-block copy-finale" id="copy-5">
+        <h2>See your corner of Earth before noon.</h2>
+        <p>Task any Kestrel spacecraft through a single API or mission desk, and receive orthorectified 4K scenes in under four hours.</p>
+        <div class="finale-actions">
+          <button type="button" class="btn-primary" data-open-dialog="task-dialog">Task a Satellite</button>
+          <button type="button" class="btn-ghost" data-open-dialog="specs-dialog">Mission Specs</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="scroll-track" aria-hidden="true"></div>
+
+  <!-- MODAL: Mission Specs -->
+  <dialog id="specs-dialog" class="modal-dialog" aria-labelledby="specs-dialog-title">
+    <div class="modal-surface">
+      <div class="modal-head">
+        <h2 id="specs-dialog-title">Kestrel-4 Spacecraft Specifications</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close specifications">Close</button>
+      </div>
+      <p class="modal-lead">Flight-proven optical and hyperspectral Earth-observation bus designed for rapid off-nadir tasking and sub-four-hour delivery.</p>
+      <dl class="specs-table">
+        <div>
+          <dt>Primary Telescope</dt>
+          <dd>800 mm silicon-carbide Ritchey-Chretien</dd>
+        </div>
+        <div>
+          <dt>Ground Sample Distance</dt>
+          <dd>30 cm panchromatic, 1.2 m multispectral</dd>
+        </div>
+        <div>
+          <dt>Spectral Coverage</dt>
+          <dd>12 calibrated bands (430 nm to 2350 nm VNIR + SWIR)</dd>
+        </div>
+        <div>
+          <dt>Swath Width</dt>
+          <dd>18.4 km at nadir, stereo pair capable</dd>
+        </div>
+        <div>
+          <dt>Orbit Regime</dt>
+          <dd>520 km sun-synchronous, 10:30 local solar crossing</dd>
+        </div>
+        <div>
+          <dt>Constellation Revisit</dt>
+          <dd>90 minutes average mid-latitude revisit (18 spacecraft)</dd>
+        </div>
+        <div>
+          <dt>Optical Downlink</dt>
+          <dd>100 Gbps free-space laser terminal + X-band backup</dd>
+        </div>
+        <div>
+          <dt>Pointing Agility</dt>
+          <dd>45 deg roll/pitch slew in under 18 seconds</dd>
+        </div>
+      </dl>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" data-switch-dialog="task-dialog">Task a Satellite</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: Task a Satellite -->
+  <dialog id="task-dialog" class="modal-dialog" aria-labelledby="task-dialog-title">
+    <div class="modal-surface">
+      <div class="modal-head">
+        <h2 id="task-dialog-title">Task a Kestrel Spacecraft</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close tasking form">Close</button>
+      </div>
+      <p class="modal-lead">Schedule a priority nadir or stereo capture window. Orthorectified GeoTIFF and 12-band radiance cubes deliver straight to cloud storage.</p>
+      <form id="task-form" class="task-form">
+        <label class="field">
+          <span>Target Region or Coordinates</span>
+          <input type="text" name="target" required placeholder="e.g. 32.7157 N, 117.1611 W or Strait of Hormuz">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Imaging Mode</span>
+            <select name="mode">
+              <option value="pan-30">30 cm Panchromatic + RGB</option>
+              <option value="hyper-12">12-Band Hyperspectral Cube</option>
+              <option value="stereo">3D Stereo Elevation Pair</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Max Cloud Cover</span>
+            <select name="cloud">
+              <option value="10">Under 10%</option>
+              <option value="20">Under 20%</option>
+              <option value="any">Next pass (any weather)</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Mission Email</span>
+          <input type="email" name="email" required placeholder="ops@organization.org">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Reserve Next Pass</button>
+        </div>
+        <p class="form-status" id="task-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

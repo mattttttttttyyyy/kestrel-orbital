@@ -1,0 +1,14 @@
+# Environment & secrets
+.env
+.env.*
+
+# Asset pipeline working files, QA captures & local demo recordings
+work/
+qa-captures/
+*.mp4
+
+# Dependencies, skills & OS files
+.agents/
+skills-lock.json
+node_modules/
+.DS_Store
